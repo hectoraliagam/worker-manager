@@ -1,0 +1,53 @@
+<section class="p-6 space-y-6">
+  <!-- Selector de volumen -->
+  <div class="flex space-x-4">
+    <div class="form-control w-24">
+      <label for="volumeInput" class="label">
+        <span class="label-text">Volumen</span>
+      </label>
+      <input id="volumeInput" type="number" min="1" value="1" class="input input-bordered w-full"/>
+    </div>
+  </div>
+
+  <!-- Ruta de guardado -->
+  <div class="form-control">
+    <label for="pathInput" class="label">
+      <span class="label-text">Ruta de guardado</span>
+    </label>
+    <input id="pathInput" type="text" placeholder="C:/ruta/del/proyecto" class="input input-bordered w-full"/>
+  </div>
+
+  <!-- Texto -->
+  <div class="form-control">
+    <label for="textContent" class="label flex justify-between items-center">
+      <span class="label-text">Texto</span>
+      <span id="textStats" class="text-sm text-gray-500">Ln 1, Col 1 | 0 caracteres</span>
+    </label>
+    <textarea id="textContent" rows="10" class="textarea textarea-bordered w-full"></textarea>
+  </div>
+
+  <!-- Botones de copiar y pegar -->
+  <div class="flex flex-wrap gap-2">
+    <button id="copyBtn" class="btn btn-primary">Copiar</button>
+    <button id="pasteBtn" class="btn btn-success">Pegar</button>
+  </div>
+
+  <!-- Selectores de archivos -->
+  <div class="form-control">
+    <label class="label">Introducción (MP4)</label>
+    <input id="introFile" type="file" accept=".mp4" class="file-input file-input-bordered w-full" />
+  </div>
+
+  <div class="form-control">
+    <label class="label">Background (MP3)</label>
+    <input id="backgroundFile" type="file" accept=".mp3" class="file-input file-input-bordered w-full" />
+  </div>
+
+  <div class="form-control">
+    <label class="label">Separador (MP3)</label>
+    <input id="separatorFile" type="file" accept=".mp3" class="file-input file-input-bordered w-full" />
+  </div>
+  
+  <!-- Botón de construcción -->
+  <button id="buildBtn" class="btn btn-accent mt-4">Construir</button>
+</section>

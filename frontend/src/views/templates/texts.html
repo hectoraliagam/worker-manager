@@ -1,0 +1,138 @@
+<section class="p-6 space-y-6">
+  <!-- Volumen e Historia -->
+  <div class="flex space-x-4">
+    <div class="form-control w-24">
+      <label for="volumeInput" class="label">
+        <span class="label-text">Volumen</span>
+      </label>
+      <input
+        id="volumeInput"
+        type="number"
+        min="1"
+        value="1"
+        class="input input-bordered w-full"
+      />
+    </div>
+    <div class="form-control w-24">
+      <label for="storyInput" class="label">
+        <span class="label-text">Historia</span>
+      </label>
+      <input
+        id="storyInput"
+        type="number"
+        min="1"
+        value="1"
+        class="input input-bordered w-full"
+      />
+    </div>
+  </div>
+
+  <!-- Ruta -->
+  <div class="form-control">
+    <label for="pathInput" class="label">
+      <span class="label-text">Ruta de guardado</span>
+    </label>
+    <input
+      id="pathInput"
+      type="text"
+      placeholder="C:/ruta/del/proyecto"
+      class="input input-bordered w-full"
+    />
+  </div>
+
+  <!-- Texto -->
+  <div class="form-control">
+    <label for="textContent" class="label flex justify-between items-center">
+      <span class="label-text">Texto</span>
+      <span id="textStats" class="text-sm text-gray-500">Ln 1, Col 1 | 0 caracteres</span>
+    </label>
+    <textarea
+      id="textContent"
+      rows="10"
+      class="textarea textarea-bordered w-full"
+    ></textarea>
+  </div>
+
+  <!-- Botones principales -->
+  <div class="flex flex-wrap gap-2">
+    <button id="copyBtn" class="btn btn-primary">Copiar</button>
+    <button id="pasteBtn" class="btn btn-success">Pegar</button>
+    <button id="clearBtn" class="btn btn-ghost">Limpiar</button>
+    <button id="saveBtn" class="btn btn-accent">Guardado</button>
+    <button id="segmentedCopyBtn" class="btn btn-info">Copiar por Partes</button>
+    <button id="copyTitleBtn" class="btn btn-neutral">Copiar Título</button>
+  </div>
+
+  <!-- Prompt Shorts Editor -->
+  <div class="divider"></div>
+  <div class="space-y-4">
+    <h2 class="text-lg font-bold">Prompt Shorts Editor</h2>
+
+    <div class="form-control">
+      <label for="filePathInput" class="label">
+        <span class="label-text">Ruta del archivo .txt</span>
+      </label>
+      <div class="flex gap-2">
+        <input
+          id="filePathInput"
+          type="text"
+          placeholder="C:/ruta/archivo.txt"
+          class="input input-bordered w-full"
+        />
+        <button id="fileSaveBtn" class="btn btn-accent">Guardado</button>
+        <button id="fileCopyBtn" class="btn btn-primary">Copiar Final</button>
+      </div>
+    </div>
+
+    <div class="form-control">
+      <label for="fileContent" class="label">
+        <span class="label-text">Contenido del Prompt</span>
+      </label>
+      <textarea
+        id="fileContent"
+        rows="8"
+        class="textarea textarea-bordered w-full"
+      ></textarea>
+    </div>
+
+    <!-- Vista previa -->
+    <div class="form-control">
+      <label class="label">
+        <span class="label-text">Vista previa final</span>
+      </label>
+      <pre
+        id="previewContent"
+        class="p-4 border rounded bg-base-200 whitespace-pre-wrap"
+      ></pre>
+    </div>
+  </div>
+
+  <!-- Modal: Cambios sin guardar -->
+  <input type="checkbox" id="unsavedModal" class="modal-toggle" />
+  <div class="modal">
+    <div class="modal-box">
+      <h3 class="font-bold text-lg">Cambios no guardados</h3>
+      <p class="py-4">
+        Tienes cambios sin guardar. ¿Seguro que quieres continuar y perderlos?
+      </p>
+      <div class="modal-action">
+        <label for="unsavedModal" id="cancelModal" class="btn btn-ghost">Cancelar</label>
+        <label for="unsavedModal" id="confirmModal" class="btn btn-error">Continuar</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Copiado por partes -->
+  <dialog id="segmentedModal" class="modal">
+    <div class="modal-box">
+      <h3 class="font-bold text-lg">Copiar por partes</h3>
+      <p class="py-2 text-sm">Haz clic en una parte para copiar su contenido:</p>
+      <div id="segmentedModalBody" class="flex flex-wrap gap-2 py-2"></div>
+      <div class="modal-action">
+        <form method="dialog">
+          <button class="btn">Cerrar</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+</section>

@@ -1,0 +1,198 @@
+<section class="p-6 space-y-8">
+  <!-- 0. Pegado del input -->
+  <div class="card bg-base-200 shadow-md p-4">
+    <h2 class="text-xl font-bold mb-4">Pegar contenido generado</h2>
+    <textarea
+      id="raw-input"
+      class="textarea textarea-bordered w-full"
+      rows="12"
+      placeholder="Pega aquí el contenido del input.txt"
+    ></textarea>
+    <!-- Input para el link -->
+    <div class="mt-4">
+      <label class="block font-bold mb-2" for="youtube-link"
+        >Link del Volumen (YouTube)</label
+      >
+      <input
+        type="text"
+        id="youtube-link"
+        class="input input-bordered w-full"
+        placeholder="Ejemplo: https://youtu.be/w6bNlu12ymo"
+      />
+    </div>
+    <div class="flex gap-2 mt-4">
+      <button id="process-input" class="btn btn-accent flex-1">
+        Procesar contenido
+      </button>
+      <button id="clear-input" class="btn btn-error flex-none">Limpiar</button>
+    </div>
+  </div>
+
+  <!-- 1. Editor -->
+  <div class="card bg-base-200 shadow-md p-4">
+    <h2 class="text-xl font-bold mb-4">Editor de Descripciones y Hashtags</h2>
+    <!-- Títulos -->
+    <h3 class="text-lg mt-6">Títulos</h3>
+    <div>
+      <label class="block font-bold">Shorts</label>
+      <div id="titles-shorts-container" class="space-y-2"></div>
+    </div>
+    <div class="mt-4">
+      <label class="block font-bold">TikToks</label>
+      <div id="titles-tiktoks-container" class="space-y-2"></div>
+    </div>
+    <div class="mt-4">
+      <label class="block font-bold">Reels</label>
+      <div id="titles-reels-container" class="space-y-2"></div>
+    </div>
+
+    <!-- Descripciones -->
+    <h3 class="text-lg mt-6">Descripciones</h3>
+    <div>
+      <label class="block font-bold">Shorts</label>
+      <div id="descriptions-shorts-container" class="flex flex-wrap gap-2">
+        <button
+          id="add-description-shorts"
+          class="inline-flex items-center justify-center gap-1 bg-base-200 p-2 rounded-lg shadow-md hover:bg-primary hover:text-white hover:scale-105 transition text-sm"
+        >
+          ➕ Agregar
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="block font-bold">TikToks</label>
+      <div id="descriptions-tiktoks-container" class="flex flex-wrap gap-2">
+        <button
+          id="add-description-tiktoks"
+          class="inline-flex items-center justify-center gap-1 bg-base-200 p-2 rounded-lg shadow-md hover:bg-primary hover:text-white hover:scale-105 transition text-sm"
+        >
+          ➕ Agregar
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="block font-bold">Reels</label>
+      <div id="descriptions-reels-container" class="flex flex-wrap gap-2">
+        <button
+          id="add-description-reels"
+          class="inline-flex items-center justify-center gap-1 bg-base-200 p-2 rounded-lg shadow-md hover:bg-primary hover:text-white hover:scale-105 transition text-sm"
+        >
+          ➕ Agregar
+        </button>
+      </div>
+    </div>
+
+    <!-- Hashtags -->
+    <h3 class="text-lg mt-6">Hashtags</h3>
+    <div>
+      <label class="block font-bold">Populares</label>
+      <div id="hashtags-popular-container" class="flex flex-wrap gap-2">
+        <button
+          id="add-hashtag-popular"
+          class="inline-flex items-center justify-center gap-1 bg-base-200 p-2 rounded-lg shadow-md hover:bg-primary hover:text-white hover:scale-105 transition text-sm"
+        >
+          ➕ Agregar
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <label class="block font-bold mt-4">De Nicho</label>
+      <div id="hashtags-niche-container" class="flex flex-wrap gap-2">
+        <button
+          id="add-hashtag-niche"
+          class="inline-flex items-center justify-center gap-1 bg-base-200 p-2 rounded-lg shadow-md hover:bg-primary hover:text-white hover:scale-105 transition text-sm"
+        >
+          ➕ Agregar
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <label class="block font-bold mt-4">De Marca</label>
+      <div id="hashtags-brand-container" class="flex flex-wrap gap-2">
+        <button
+          id="add-hashtag-brand"
+          class="inline-flex items-center justify-center gap-1 bg-base-200 p-2 rounded-lg shadow-md hover:bg-primary hover:text-white hover:scale-105 transition text-sm"
+        >
+          ➕ Agregar
+        </button>
+      </div>
+    </div>
+
+    <!-- Comentarios fijados -->
+    <h3 class="text-lg mt-6">Comentarios fijados</h3>
+    <div>
+      <label class="block font-bold">Shorts</label>
+      <div id="pinned-shorts-container" class="flex flex-wrap gap-2">
+        <button
+          id="add-pinned-shorts"
+          class="inline-flex items-center justify-center gap-1 bg-base-200 p-2 rounded-lg shadow-md hover:bg-primary hover:text-white hover:scale-105 transition text-sm"
+        >
+          ➕ Agregar
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="block font-bold">TikToks</label>
+      <div id="pinned-tiktoks-container" class="flex flex-wrap gap-2">
+        <button
+          id="add-pinned-tiktoks"
+          class="inline-flex items-center justify-center gap-1 bg-base-200 p-2 rounded-lg shadow-md hover:bg-primary hover:text-white hover:scale-105 transition text-sm"
+        >
+          ➕ Agregar
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="block font-bold">Reels</label>
+      <div id="pinned-reels-container" class="flex flex-wrap gap-2">
+        <button
+          id="add-pinned-reels"
+          class="inline-flex items-center justify-center gap-1 bg-base-200 p-2 rounded-lg shadow-md hover:bg-primary hover:text-white hover:scale-105 transition text-sm"
+        >
+          ➕ Agregar
+        </button>
+      </div>
+    </div>
+
+    <div class="flex gap-2 mt-6">
+      <button id="save-data" class="btn btn-primary flex-1">
+        Guardar Datos
+      </button>
+      <button id="clear-data" class="btn btn-error flex-none">Limpiar</button>
+      <!-- Modal de confirmación -->
+      <div id="clear-modal" class="modal hidden">
+        <div class="modal-box bg-base-200 backdrop-blur-md">
+          <h3 class="font-bold text-lg">¿Estás seguro?</h3>
+          <p class="py-4">
+            ¿Deseas eliminar todos los datos? Esta acción no se puede deshacer.
+          </p>
+          <div class="modal-action">
+            <button id="confirm-clear" class="btn btn-error">Sí, borrar</button>
+            <button id="cancel-clear" class="btn">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Vista previa -->
+  <div class="card bg-base-200 shadow-md p-4">
+    <h2 class="text-xl font-bold mb-4">Vista Previa</h2>
+    <div id="preview" class="space-y-4 text-sm"></div>
+    <button id="generate-output" class="btn btn-secondary mt-4">
+      Generar Vista Previa
+    </button>
+  </div>
+
+  <!-- 3. Exportación -->
+  <div class="flex gap-4">
+    <button id="download-json" class="btn btn-outline">Descargar JSON</button>
+    <button id="download-txt" class="btn btn-outline">Descargar TXT</button>
+  </div>
+</section>
